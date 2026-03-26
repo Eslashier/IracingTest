@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <!-- CSP: Content Security Policy. Le dice al browser que recursos puede cargar.
+       En Electron es importante para prevenir XSS.
+       default-src 'self' → solo recursos locales del proyecto. -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'"
+  />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iRacing Telemetry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <h1>iRacing Telemetry</h1>
+    <div class="status-bar">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Desconectado</span>
+    </div>
+  </header>
+
+  <!-- NAVEGACION -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+    <button class="tab-btn" data-tab="sessions">Sesiones</button>
+    <button class="tab-btn" data-tab="config">Configuracion</button>
+  </nav>
+
+  <!-- CONTENIDO DE TABS -->
+  <main class="tab-content">
+
+    <!-- TAB: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="panel-header">
+        <h2>Estado actual</h2>
+        <button id="btnRecord" class="btn btn-primary" disabled>
+          Iniciar grabacion
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Vuelta actual</span>
+          <span class="stat-value" id="statLap">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Velocidad</span>
+          <span class="stat-value" id="statSpeed">— km/h</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">RPM</span>
+          <span class="stat-value" id="statRpm">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Combustible</span>
+          <span class="stat-value" id="statFuel">— L</span>
+        </div>
+      </div>
+
+      <div class="laps-live">
+        <h3>Vueltas de esta sesion</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tiempo</th>
+              <th>Vel. max</th>
+              <th>Combustible</th>
+              <th>Valida</th>
+            </tr>
+          </thead>
+          <tbody id="lapsLiveBody">
+            <tr><td colspan="5" class="empty-row">Sin datos aun</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB: SESIONES -->
+    <section id="tab-sessions" class="tab-panel">
+      <div class="panel-header">
+        <h2>Sesiones guardadas</h2>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Pista</th>
+            <th>Auto</th>
+            <th>Tipo</th>
+            <th>Vueltas</th>
+            <th>Mejor vuelta</th>
+          </tr>
+        </thead>
+        <tbody id="sessionsBody">
+          <tr><td colspan="6" class="empty-row">Sin sesiones guardadas</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- TAB: CONFIGURACION -->
+    <section id="tab-config" class="tab-panel">
+      <div class="panel-header">
+        <h2>Configuracion</h2>
+      </div>
+      <form id="configForm" class="config-form">
+        <div class="form-group">
+          <label for="inputHz">Frecuencia de muestreo (Hz)</label>
+          <p class="form-hint">Cuantas lecturas por segundo guardar. 10 Hz es suficiente para analisis. 60 Hz es el maximo de iRacing.</p>
+          <input type="number" id="inputHz" min="1" max="60" value="10" />
+        </div>
+
+        <div class="form-group">
+          <label for="inputDir">Carpeta de salida (CSV)</label>
+          <p class="form-hint">Donde se guardan los archivos de telemetria al terminar cada sesion.</p>
+          <input type="text" id="inputDir" placeholder="C:/Users/.../Documents/iRacing Telemetry" />
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="inputAutoStart" />
+            Iniciar grabacion automaticamente al conectar con iRacing
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="inputAutoStop" checked />
+            Detener grabacion automaticamente al desconectar
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar configuracion</button>
+        <span id="configSaved" class="save-feedback"></span>
+      </form>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

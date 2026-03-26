@@ -1,0 +1,17 @@
+{
+  "name": "iracing-telemetry",
+  "version": "1.0.0",
+  "description": "iRacing telemetry recorder and viewer",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "irsdk-node": "^4.4.0"
+  },
+  "devDependencies": {
+    "electron": "^29.0.0",
+    "electron-rebuild": "^3.2.9"
+  }
+}
